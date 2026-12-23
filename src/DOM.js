@@ -86,11 +86,31 @@ const makeUI = function() {
         greeting.textContent = 'Welcome, USER';
         newTask.textContent = 'New Task';
         newProject.textContent = 'New Project';
+        newProject.addEventListener("click", function() {
+            UI.displayNewProject();
+        })
         container.append(greeting);
         container.append(newTask);
         container.append(newProject);
     }
-    return {displayProjects, displayProjectDetails, displayTaskDetails, displayNav};
+    const displayNewProject = function() {
+        const container = document.querySelector("header");
+        container.innerHTML = '';
+        let nameLabel = document.createElement("label");
+        let nameInput = document.createElement("input");
+        let descriptionLabel = document.createElement("label");
+        let descriptionInput = document.createElement("input");
+        let submitButton = document.createElement("button");
+        nameLabel.textContent = 'Project Name: ';
+        nameLabel.setAttribute("for", "nameInput");
+        nameInput.setAttribute("id", "nameInput");
+        descriptionLabel.textContent = 'Project Description: ';
+        descriptionLabel.setAttribute("for", "descriptionInput");
+        descriptionInput.setAttribute("id", "descriptionInput");
+        submitButton.textContent = 'Create Project!';
+        container.append(nameLabel, nameInput, descriptionLabel, descriptionInput, submitButton);
+    }
+    return {displayProjects, displayProjectDetails, displayTaskDetails, displayNav, displayNewProject};
 }
 
 let UI = makeUI();
