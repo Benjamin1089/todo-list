@@ -96,6 +96,7 @@ const makeUI = function() {
     const displayNewProject = function() {
         const container = document.querySelector("header");
         container.innerHTML = '';
+        let inputs = document.createElement("form");
         let nameLabel = document.createElement("label");
         let nameInput = document.createElement("input");
         let descriptionLabel = document.createElement("label");
@@ -108,7 +109,9 @@ const makeUI = function() {
         descriptionLabel.setAttribute("for", "descriptionInput");
         descriptionInput.setAttribute("id", "descriptionInput");
         submitButton.textContent = 'Create Project!';
-        container.append(nameLabel, nameInput, descriptionLabel, descriptionInput, submitButton);
+        submitButton.classList.add("submit");
+        inputs.append(nameLabel, nameInput, descriptionLabel, descriptionInput, submitButton);
+        container.append(inputs);
     }
     return {displayProjects, displayProjectDetails, displayTaskDetails, displayNav, displayNewProject};
 }
