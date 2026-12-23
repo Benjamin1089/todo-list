@@ -16,7 +16,29 @@ const makeUI = function() {
             container.append(card);
         }
     }
-    return {displayProjects};
+    const displayProjectDetails = function(project) {
+        let title = document.createElement("h2");
+        let list = document.createElement("ul");
+        title.textContent = project.title;
+        let tasks = project.tasks;
+        for (let i=0; i<tasks.length; i++) {
+            let item = document.createElement("li");
+            let subtitle = document.createElement("h3");
+            let dueDate = document.createElement("p");
+            let expand = document.createElement("button");
+            subtitle.textContent = tasks[i].title;
+            dueDate.textContent = `Due: ${tasks[i].dueDate}`;
+            expand.textContent = 'Show Details';
+            item.append(subtitle);
+            item.append(dueDate);
+            item.append(expand);
+            list.append(item);
+        }
+        const container = document.querySelector("#content");
+        container.append(title);
+        container.append(list);
+    }
+    return {displayProjects, displayProjectDetails};
 }
 
 let UI = makeUI();
