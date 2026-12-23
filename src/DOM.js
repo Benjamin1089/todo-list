@@ -11,7 +11,6 @@ const makeUI = function() {
             description.textContent = projectList[i].description;
             expand.textContent = 'See Tasks';
             expand.addEventListener("click", function() {
-                console.log(projectList[i]);
                 UI.displayProjectDetails(projectList[i]);
             });
             card.append(title);
@@ -25,6 +24,11 @@ const makeUI = function() {
         const container = document.querySelector("#content");
         container.innerHTML = '';
         let title = document.createElement("h2");
+        let back = document.createElement("button");
+        back.textContent = 'View All Projects';
+        back.addEventListener("click", function() {
+            UI.displayProjects(document.projects);
+        });
         let list = document.createElement("ul");
         title.textContent = project.title;
         let tasks = project.tasks;
@@ -42,6 +46,7 @@ const makeUI = function() {
             list.append(item);
         }
         container.append(title);
+        container.append(back);
         container.append(list);
     }
     return {displayProjects, displayProjectDetails};
