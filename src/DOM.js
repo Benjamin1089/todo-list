@@ -23,9 +23,10 @@ const makeUI = function() {
     const displayProjectDetails = function(project) {
         const container = document.querySelector("#content");
         container.innerHTML = '';
-        let title = document.createElement("h2");
         let back = document.createElement("button");
+        let title = document.createElement("h2");
         back.textContent = 'View All Projects';
+        back.classList.add("back");
         back.addEventListener("click", function() {
             UI.displayProjects(document.projects);
         });
@@ -40,13 +41,14 @@ const makeUI = function() {
             subtitle.textContent = tasks[i].title;
             dueDate.textContent = `Due: ${tasks[i].dueDate}`;
             expand.textContent = 'Show Details';
+            item.classList.add("oneLine");
             item.append(subtitle);
             item.append(dueDate);
             item.append(expand);
             list.append(item);
         }
-        container.append(title);
         container.append(back);
+        container.append(title);
         container.append(list);
     }
     return {displayProjects, displayProjectDetails};

@@ -33,3 +33,27 @@ header > button{
     border-radius: 16px;
     border-style: none;
 }
+
+.back {
+    padding: 16px;
+    font-size: 32px;
+    background-color: aquamarine;
+    border-radius: 24px;
+    border-style: none;
+}
+
+.oneLine {
+    display: flex;
+    align-items: center;
+}
+
+.oneLine > button {
+    background-color: lime;
+    border-style: none;
+    border-radius: 8px;
+}
+
+.oneLine > * {
+    margin-left: 8px;
+    margin-right: 8px;
+}
