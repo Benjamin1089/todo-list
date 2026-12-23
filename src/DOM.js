@@ -77,7 +77,20 @@ const makeUI = function() {
         container.append(priority);
         container.append(description);
     }
-    return {displayProjects, displayProjectDetails, displayTaskDetails};
+    const displayNav = function() {
+        const container = document.querySelector("header");
+        container.innerHTML = '';
+        let greeting = document.createElement("h1");
+        let newTask = document.createElement("button");
+        let newProject = document.createElement("button");
+        greeting.textContent = 'Welcome, USER';
+        newTask.textContent = 'New Task';
+        newProject.textContent = 'New Project';
+        container.append(greeting);
+        container.append(newTask);
+        container.append(newProject);
+    }
+    return {displayProjects, displayProjectDetails, displayTaskDetails, displayNav};
 }
 
 let UI = makeUI();

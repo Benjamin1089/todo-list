@@ -9,5 +9,5 @@ let task1 = taskMaker("Task 1", "Some random thing", "Jan 20", 3, document.proje
 let task2 = taskMaker("Task 2", "Some other random thing", "Feb 9", 3, document.project1);
 let task3 = taskMaker("Task 3", "Yet antoher random thing", "Mar 12", 3, project2);
 
-
+UI.displayNav();
 UI.displayProjects(document.projects);
