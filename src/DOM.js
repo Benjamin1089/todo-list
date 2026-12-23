@@ -8,6 +8,7 @@ const makeUI = function() {
             expand.textContent = 'See Tasks';
             card.append(title);
             card.append(expand);
+            card.classList.add("projectCard");
             const container = document.querySelector("#content");
             container.append(card);
         }

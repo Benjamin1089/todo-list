@@ -10,5 +10,26 @@ header > button{
     padding-bottom: 8px;
     font-size: 32px;
     border-radius: 8px;
+    border-style: none;
     background-color: lightBlue;
+}
+
+.projectCard {
+    border-radius: 8px;
+    border-style: solid;
+    border-color: black;
+    margin: 16px;
+    padding: 16px;
+    width:fit-content;
+    height: fit-content;
+}
+
+.projectCard > button {
+    background-color: lime;
+    font-size: 32px;
+    padding: 32px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 16px;
+    border-style: none;
 }
