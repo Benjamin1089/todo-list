@@ -4,8 +4,8 @@ const taskMaker = function(title, description, dueDate, priority, project) {
     return task;
 }
 
-const projectMaker = function(title) {
-    return {title, tasks:[]};
+const projectMaker = function(title, description) {
+    return {title, description, tasks:[]};
 }
 
 export {taskMaker, projectMaker};
