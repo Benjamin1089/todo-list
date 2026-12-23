@@ -7,7 +7,7 @@ let project3 = projectMaker("Third Project", "General Stuff");
 let projects = [project1, project2, project3];
 let task1 = taskMaker("Task 1", "Some random thing", "Jan 20", 3, project1);
 let task2 = taskMaker("Task 2", "Some other random thing", "Feb 9", 3, project1);
-let task3 = taskMaker("Task 3", "Yet antoher random thing", "Mar 12", 3, project1);
+let task3 = taskMaker("Task 3", "Yet antoher random thing", "Mar 12", 3, project2);
 
 
-UI.displayProjectDetails(project1);
+UI.displayProjects(projects);

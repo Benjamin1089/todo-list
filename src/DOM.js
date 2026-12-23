@@ -1,5 +1,7 @@
 const makeUI = function() {
     const displayProjects = function(projectList) {
+        const container = document.querySelector("#content");
+        container.innerHTML = '';
         for (let i=0; i<projectList.length; i++) {
             let card = document.createElement("div");
             let title = document.createElement("h2");
@@ -8,15 +10,20 @@ const makeUI = function() {
             title.textContent = projectList[i].title;
             description.textContent = projectList[i].description;
             expand.textContent = 'See Tasks';
+            expand.addEventListener("click", function() {
+                console.log(projectList[i]);
+                UI.displayProjectDetails(projectList[i]);
+            });
             card.append(title);
             card.append(description);
             card.append(expand);
             card.classList.add("projectCard");
-            const container = document.querySelector("#content");
             container.append(card);
         }
     }
     const displayProjectDetails = function(project) {
+        const container = document.querySelector("#content");
+        container.innerHTML = '';
         let title = document.createElement("h2");
         let list = document.createElement("ul");
         title.textContent = project.title;
@@ -34,7 +41,6 @@ const makeUI = function() {
             item.append(expand);
             list.append(item);
         }
-        const container = document.querySelector("#content");
         container.append(title);
         container.append(list);
     }
