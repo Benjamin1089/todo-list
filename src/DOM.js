@@ -17,6 +17,7 @@ const makeUI = function() {
                 UI.displayProjectDetails(projectList[i]);
             });
             trash.textContent = 'Delete Project';
+            trash.classList.add("deleteButton");
             trash.addEventListener("click", function(){
                 console.log(document.projects);
                 document.projects.splice(i, 1);
@@ -56,6 +57,7 @@ const makeUI = function() {
                 UI.displayTaskDetails(tasks[i]);
             });
             trash.textContent = 'Delete Task';
+            trash.classList.add("deleteButton");
             trash.addEventListener("click", function() {
                 project.tasks.splice(i, 1);
                 UI.displayProjectDetails(project);
