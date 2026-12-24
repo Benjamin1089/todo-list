@@ -48,16 +48,23 @@ const makeUI = function() {
             let subtitle = document.createElement("h3");
             let dueDate = document.createElement("p");
             let expand = document.createElement("button");
+            let trash = document.createElement("button");
             subtitle.textContent = tasks[i].title;
             dueDate.textContent = `Due: ${tasks[i].dueDate}`;
             expand.textContent = 'Show Details';
             expand.addEventListener("click", function() {
                 UI.displayTaskDetails(tasks[i]);
             });
+            trash.textContent = 'Delete Task';
+            trash.addEventListener("click", function() {
+                project.tasks.splice(i, 1);
+                UI.displayProjectDetails(project);
+            });
             item.classList.add("oneLine");
             item.append(subtitle);
             item.append(dueDate);
             item.append(expand);
+            item.append(trash);
             list.append(item);
         }
         container.append(back);
