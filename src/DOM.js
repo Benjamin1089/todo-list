@@ -9,15 +9,23 @@ const makeUI = function() {
             let title = document.createElement("h2");
             let description = document.createElement("p");
             let expand = document.createElement("button");
+            let trash = document.createElement("button");
             title.textContent = projectList[i].title;
             description.textContent = projectList[i].description;
             expand.textContent = 'See Tasks';
             expand.addEventListener("click", function() {
                 UI.displayProjectDetails(projectList[i]);
             });
+            trash.textContent = 'Delete Project';
+            trash.addEventListener("click", function(){
+                console.log(document.projects);
+                document.projects.splice(i, 1);
+                UI.displayProjects(document.projects);
+            });
             card.append(title);
             card.append(description);
             card.append(expand);
+            card.append(trash);
             card.classList.add("projectCard");
             container.append(card);
         }
@@ -45,7 +53,7 @@ const makeUI = function() {
             expand.textContent = 'Show Details';
             expand.addEventListener("click", function() {
                 UI.displayTaskDetails(tasks[i]);
-            })
+            });
             item.classList.add("oneLine");
             item.append(subtitle);
             item.append(dueDate);
@@ -167,8 +175,7 @@ const makeUI = function() {
         submitButton.classList.add("submit");
         submitButton.addEventListener("click", function() {
             event.preventDefault();
-            console.log(document.projects[projectInput.value]);
-            let newTodo = taskMaker(nameInput.value, descriptionInput.value, dueDateInput.value, priorityInput.value, document.projects[projectInput.value]);
+            taskMaker(nameInput.value, descriptionInput.value, dueDateInput.value, priorityInput.value, document.projects[projectInput.value]);
             UI.displayNav();
             UI.displayProjects(document.projects);
         })
