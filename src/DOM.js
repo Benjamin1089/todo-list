@@ -1,3 +1,5 @@
+import {taskMaker, projectMaker} from "./todos.js";
+
 const makeUI = function() {
     const displayProjects = function(projectList) {
         const container = document.querySelector("#content");
@@ -110,6 +112,13 @@ const makeUI = function() {
         descriptionInput.setAttribute("id", "descriptionInput");
         submitButton.textContent = 'Create Project!';
         submitButton.classList.add("submit");
+        submitButton.addEventListener("click", function() {
+            event.preventDefault();
+            let newProject = projectMaker(nameInput.value, descriptionInput.value);
+            document.projects.push(newProject);
+            UI.displayNav();
+            UI.displayProjects(document.projects);
+        })
         inputs.append(nameLabel, nameInput, descriptionLabel, descriptionInput, submitButton);
         container.append(inputs);
     }

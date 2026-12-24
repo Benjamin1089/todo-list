@@ -40,6 +40,13 @@ form > button {
     border-style: none;
 }
 
+#content {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    height: 85vh;
+}
+
 .submit {
     background-color: lime;
 }
@@ -48,7 +55,7 @@ form > button {
     border-radius: 8px;
     border-style: solid;
     border-color: black;
-    margin: 16px;
+    margin: 8px;
     padding: 16px;
     width:fit-content;
     height: fit-content;
