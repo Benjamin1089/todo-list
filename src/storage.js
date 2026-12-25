@@ -12,8 +12,16 @@ function makeProjectManager() {
     }
     const removeProject = function(project) {
         let newList = JSON.parse(localStorage.projects);
-        let index = newList.indexOf(project);
+        console.log(newList);
+        let index;
+        for (let i=0; i<newList.length; i++) {
+            if (project.title == newList[i].title) {
+                index = i;
+            }
+        }
+        console.log(index);
         newList.splice(index, 1);
+        console.log(newList);
         newList = JSON.stringify(newList);
         localStorage.projects = newList;
         }

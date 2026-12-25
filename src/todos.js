@@ -1,11 +1,15 @@
+import {projectManager, taskManager} from "./storage.js";
+
 const taskMaker = function(title, description, dueDate, priority, project) {
     let task = {title, description, dueDate, priority};
-    project.tasks.push(task);
+    taskManager.addTask(task, project);
     return task;
 }
 
 const projectMaker = function(title, description) {
-    return {title, description, tasks:[]};
+    let project = {title, description, tasks:[]};
+    projectManager.addProject(project);
+    return project;
 }
 
 export {taskMaker, projectMaker};

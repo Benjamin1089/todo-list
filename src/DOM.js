@@ -1,4 +1,5 @@
 import {taskMaker, projectMaker} from "./todos.js";
+import {projectManager, taskManager} from "./storage.js";
 
 const makeUI = function() {
     const displayProjects = function(projectList) {
@@ -19,9 +20,9 @@ const makeUI = function() {
             trash.textContent = 'Delete Project';
             trash.classList.add("deleteButton");
             trash.addEventListener("click", function(){
-                console.log(document.projects);
-                document.projects.splice(i, 1);
-                UI.displayProjects(document.projects);
+                console.log(projectList[i]);
+                projectManager.removeProject(projectList[i]);
+                UI.displayProjects(JSON.parse(localStorage.projects));
             });
             card.append(title);
             card.append(description);
@@ -39,7 +40,7 @@ const makeUI = function() {
         back.textContent = 'View All Projects';
         back.classList.add("back");
         back.addEventListener("click", function() {
-            UI.displayProjects(document.projects);
+            UI.displayProjects(JSON.parse(localStorage.projects));
         });
         let list = document.createElement("ul");
         title.textContent = project.title;
@@ -54,6 +55,12 @@ const makeUI = function() {
             dueDate.textContent = `Due: ${tasks[i].dueDate}`;
             expand.textContent = 'Show Details';
             expand.addEventListener("click", function() {
+                let index;
+                for (let i=0; i<JSON.parse(localStorage.projects).length; i++) {
+                    if (JSON.parse(localStorage.projects)[i].title == project.title) {
+                        index = i;
+                    }
+                }
                 UI.displayTaskDetails(tasks[i]);
             });
             trash.textContent = 'Delete Task';
@@ -83,7 +90,7 @@ const makeUI = function() {
         let description = document.createElement("p");
         back.classList.add("back");
         back.addEventListener("click", function() {
-            displayProjectDetails(document.project1);
+            displayProjectDetails(JSON.parse(localStorage.projects)[0]);
         });
         back.textContent = 'View All Tasks In This Project';
         title.textContent = task.title;
@@ -135,9 +142,8 @@ const makeUI = function() {
         submitButton.addEventListener("click", function() {
             event.preventDefault();
             let newProject = projectMaker(nameInput.value, descriptionInput.value);
-            document.projects.push(newProject);
             UI.displayNav();
-            UI.displayProjects(document.projects);
+            UI.displayProjects(JSON.parse(localStorage.projects));
         })
         inputs.append(nameLabel, nameInput, descriptionLabel, descriptionInput, submitButton);
         container.append(inputs);
@@ -174,9 +180,9 @@ const makeUI = function() {
         projectLabel.textContent = 'In Project: ';
         projectLabel.setAttribute("for", "projectInput");
         projectInput.setAttribute("id", "projectInput");
-        for (let i=0; i < document.projects.length; i++) {
+        for (let i=0; i < JSON.parse(localStorage.projects).length; i++) {
             let option = document.createElement("option");
-            option.textContent = document.projects[i].title;
+            option.textContent = JSON.parse(localStorage.projects)[i].title;
             option.setAttribute("value", i);
             projectInput.append(option);
         }
@@ -184,9 +190,9 @@ const makeUI = function() {
         submitButton.classList.add("submit");
         submitButton.addEventListener("click", function() {
             event.preventDefault();
-            taskMaker(nameInput.value, descriptionInput.value, dueDateInput.value, priorityInput.value, document.projects[projectInput.value]);
+            taskMaker(nameInput.value, descriptionInput.value, dueDateInput.value, priorityInput.value, JSON.parse(localStorage.projects)[projectInput.value]);
             UI.displayNav();
-            UI.displayProjects(document.projects);
+            UI.displayProjects(JSON.parse(localStorage.projects));
         })
         inputs.append(nameLabel, nameInput, descriptionLabel, descriptionInput, dueDateLabel, dueDateInput, priorityLabel, priorityInput, projectLabel, projectInput, submitButton);
         container.append(inputs);
