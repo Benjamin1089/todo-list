@@ -22,25 +22,33 @@ function makeProjectManager() {
 
 function makeTaskManager() {
     const addTask = function(task, project) {
-        console.log(project);
         let updatedProject = project;
         updatedProject.tasks.push(task);
-        console.log(updatedProject);
         let currentProjects = JSON.parse(localStorage.projects);
-        console.log(currentProjects);
         let index = -1;
         for (let i=0; i<currentProjects.length; i++) {
             if (currentProjects[i].title == updatedProject.title) {
                 index = i;
             }
         }
-        console.log(index);
         currentProjects[index] = updatedProject;
-        console.log(currentProjects);
         localStorage.projects = JSON.stringify(currentProjects);
-        console.log(localStorage.projects);
     }
-    return {addTask};
+    const removeTask = function(task, project) {
+        let updatedProject = project;
+        let spliceIndex = updatedProject.tasks.indexOf(task);
+        updatedProject.tasks.splice(spliceIndex, 1);
+        let currentProjects = JSON.parse(localStorage.projects);
+        let index = -1;
+        for (let i=0; i<currentProjects.length; i++) {
+            if (currentProjects[i].title == updatedProject.title) {
+                index = i;
+            }
+        }
+        currentProjects[index] = updatedProject;
+        localStorage.projects = JSON.stringify(currentProjects);
+    }
+    return {addTask, removeTask};
 }
 
 let projectManager = makeProjectManager();
