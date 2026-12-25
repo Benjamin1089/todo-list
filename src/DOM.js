@@ -61,7 +61,7 @@ const makeUI = function() {
                         index = i;
                     }
                 }
-                UI.displayTaskDetails(tasks[i]);
+                UI.displayTaskDetails(tasks[i], index);
             });
             trash.textContent = 'Delete Task';
             trash.classList.add("deleteButton");
@@ -80,7 +80,7 @@ const makeUI = function() {
         container.append(title);
         container.append(list);
     }
-    const displayTaskDetails = function(task) {
+    const displayTaskDetails = function(task, parentID) {
         const container = document.querySelector("#content");
         container.innerHTML = '';
         const back = document.createElement("button");
@@ -90,7 +90,7 @@ const makeUI = function() {
         let description = document.createElement("p");
         back.classList.add("back");
         back.addEventListener("click", function() {
-            displayProjectDetails(JSON.parse(localStorage.projects)[0]);
+            displayProjectDetails(JSON.parse(localStorage.projects)[parentID]);
         });
         back.textContent = 'View All Tasks In This Project';
         title.textContent = task.title;
